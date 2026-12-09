@@ -8,7 +8,7 @@ int main()
     Coordinates replay[9] = {};
 
     int moves ;
-    int startPlayer;
+    int startPlayer = 1;
     bool running = true;
 
     while (running)

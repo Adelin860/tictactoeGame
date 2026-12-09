@@ -1,6 +1,7 @@
 #include <iostream>
 #include "game.h"
 #include "board.h"
+#include "colors.h"
 
 void input(char (*arr)[3], int player, Coordinates *record, int &move)
 {
@@ -90,7 +91,7 @@ void gameReplay(Coordinates *record, char (*arr)[3], int &move)
                 {
                     if (record[o].col == j && record[o].row == i)
                     {
-                        std::cout << arr[i][j];
+                        printSymbol(arr[i][j]);
                         flag = true;
                     }
                 }

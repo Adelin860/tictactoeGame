@@ -1,5 +1,6 @@
 #include <iostream>
 #include "board.h"
+#include "colors.h"
 
 void drawBoard(char (*arr)[3])
 {
@@ -14,7 +15,9 @@ void drawBoard(char (*arr)[3])
                 (arr[i][j] == '\0')
                     ? ('0' + pos)
                     : arr[i][j];
-            std::cout << " " << display << " " << (j < 2 ? "|" : "");
+            std::cout << " ";
+            printSymbol(display);
+            std::cout << " " << (j < 2 ? "|" : "");
             pos++;
         }
         std::cout << "\n";
@@ -40,6 +43,8 @@ void clearBoard(char (*arr)[3])
 struct winner checkWinner(char (*arr)[3])
 {
     winner win;
+    win.win = false;
+    win.player = 0;
     for (int i = 0; i < 3; i++)
     {
         // Check rows
